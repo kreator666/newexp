@@ -1,0 +1,51 @@
+type Agent @entity {
+  id: ID!
+  agentId: BigInt!
+  owner: Bytes!
+  uri: String!
+  wallet: Bytes
+  active: Boolean!
+  createdAt: BigInt!
+  updatedAt: BigInt!
+  metadata: [MetadataEntry!]! @derivedFrom(field: "agent")
+  feedbacks: [Feedback!]! @derivedFrom(field: "agent")
+  validations: [Validation!]! @derivedFrom(field: "agent")
+  feedbackCount: BigInt!
+  validationCount: BigInt!
+  averageRating: BigDecimal
+}
+
+type MetadataEntry @entity {
+  id: ID!
+  agent: Agent!
+  key: String!
+  value: Bytes!
+  timestamp: BigInt!
+}
+
+type Feedback @entity {
+  id: ID!
+  agent: Agent!
+  client: Bytes!
+  index: BigInt!
+  value: BigInt!
+  valueDecimals: Int!
+  tag1: String!
+  tag2: String!
+  revoked: Boolean!
+  endpoint: String
+  feedbackURI: String
+  feedbackHash: Bytes
+  timestamp: BigInt!
+}
+
+type Validation @entity {
+  id: ID!
+  requestHash: Bytes!
+  validator: Bytes!
+  agent: Agent!
+  response: Int
+  responseHash: Bytes
+  tag: String
+  timestamp: BigInt!
+}

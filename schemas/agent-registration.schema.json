@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "title": "EIP-8004 Agent Registration",
+  "description": "Agent registration file schema for EIP-8004 Identity Registry",
+  "type": "object",
+  "required": ["type", "name", "description", "image", "services", "x402Support", "active", "registrations", "supportedTrust"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+      "description": "Schema type identifier"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Human-readable agent name"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "Natural language description of the agent"
+    },
+    "image": {
+      "type": "string",
+      "format": "uri",
+      "description": "Agent avatar or logo URI"
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "endpoint"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": ["web", "A2A", "MCP", "OASF", "ENS", "DID", "email", "custom"],
+            "description": "Service protocol name"
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "Service endpoint URI"
+          },
+          "version": {
+            "type": "string",
+            "description": "Protocol version (optional)"
+          },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Skills advertised by OASF (optional)"
+          },
+          "domains": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Domains advertised by OASF (optional)"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "x402Support": {
+      "type": "boolean",
+      "description": "Whether the agent supports x402 payments"
+    },
+    "active": {
+      "type": "boolean",
+      "description": "Whether the agent is currently active"
+    },
+    "registrations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["agentId", "agentRegistry"],
+        "properties": {
+          "agentId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "ERC-721 tokenId"
+          },
+          "agentRegistry": {
+            "type": "string",
+            "pattern": "^eip155:[0-9]+:0x[a-fA-F0-9]{40}$",
+            "description": "CAIP-10 formatted registry address"
+          }
+        }
+      }
+    },
+    "supportedTrust": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["reputation", "crypto-economic", "zkml", "tee-attestation"]
+      },
+      "description": "Supported trust models"
+    }
+  },
+  "additionalProperties": true
+}

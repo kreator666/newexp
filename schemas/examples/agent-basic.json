@@ -1,0 +1,26 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "PizzaOrderBot",
+  "description": "A simple agent that helps you order pizza from local restaurants via natural language.",
+  "image": "ipfs://QmPizzaBotAvatar123",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://pizza.example.com/"
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://pizza.example.com/.well-known/agent-card.json",
+      "version": "0.3.0"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1,
+      "agentRegistry": "eip155:11155111:0x1234567890123456789012345678901234567890"
+    }
+  ],
+  "supportedTrust": ["reputation"]
+}

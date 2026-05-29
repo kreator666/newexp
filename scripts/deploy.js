@@ -1,8 +1,9 @@
-const { ethers } = require("hardhat");
+const { ethers, network } = require("hardhat");
 
 async function main() {
   const [deployer] = await ethers.getSigners();
   console.log("Deploying contracts with account:", deployer.address);
+  console.log("Network:", network.name, "ChainId:", network.config.chainId);
 
   // 1. Deploy IdentityRegistry
   const IdentityRegistry = await ethers.getContractFactory("IdentityRegistry");
@@ -34,9 +35,11 @@ async function main() {
   console.log("ValidationRegistry initialized with IdentityRegistry");
 
   console.log("\n=== Deployment Summary ===");
-  console.log("IdentityRegistry:    ", identityAddress);
-  console.log("ReputationRegistry:  ", reputationAddress);
-  console.log("ValidationRegistry:  ", validationAddress);
+  console.log("Network:          ", network.name);
+  console.log("Deployer:         ", deployer.address);
+  console.log("IdentityRegistry: ", identityAddress);
+  console.log("ReputationRegistry:", reputationAddress);
+  console.log("ValidationRegistry:", validationAddress);
 }
 
 main().catch((error) => {

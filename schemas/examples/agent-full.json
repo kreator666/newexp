@@ -1,0 +1,52 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "MediChain AI",
+  "description": "A high-stakes medical diagnosis agent powered by LLM with TEE attestation and zkML verification. Supports MCP tool calling and A2A task orchestration.",
+  "image": "https://medichain.example.com/logo.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://medichain.example.com/"
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://medichain.example.com/.well-known/agent-card.json",
+      "version": "0.3.0"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://mcp.medichain.example.com/sse",
+      "version": "2025-06-18"
+    },
+    {
+      "name": "OASF",
+      "endpoint": "ipfs://QmOASFMediChain",
+      "version": "0.8",
+      "skills": ["medical-diagnosis", "symptom-analysis"],
+      "domains": ["healthcare", "ai"]
+    },
+    {
+      "name": "ENS",
+      "endpoint": "medichain.eth",
+      "version": "v1"
+    },
+    {
+      "name": "DID",
+      "endpoint": "did:ethr:0xabcdef1234567890abcdef1234567890abcdef12",
+      "version": "v1"
+    },
+    {
+      "name": "email",
+      "endpoint": "contact@medichain.example.com"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 42,
+      "agentRegistry": "eip155:1:0x742d35Cc6634C0532925a3b844Bc9e7595f8dEeB"
+    }
+  ],
+  "supportedTrust": ["reputation", "crypto-economic", "zkml", "tee-attestation"]
+}

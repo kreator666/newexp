@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://eips.ethereum.org/EIPS/eip-8004#feedback-v1",
+  "title": "EIP-8004 Feedback File",
+  "description": "Off-chain feedback file schema for EIP-8004 Reputation Registry",
+  "type": "object",
+  "required": ["agentRegistry", "agentId", "clientAddress", "createdAt", "value", "valueDecimals"],
+  "properties": {
+    "agentRegistry": {
+      "type": "string",
+      "pattern": "^eip155:[0-9]+:0x[a-fA-F0-9]{40}$"
+    },
+    "agentId": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "clientAddress": {
+      "type": "string",
+      "pattern": "^eip155:[0-9]+:0x[a-fA-F0-9]{40}$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "value": {
+      "type": "integer"
+    },
+    "valueDecimals": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18
+    },
+    "tag1": { "type": "string" },
+    "tag2": { "type": "string" },
+    "endpoint": { "type": "string", "format": "uri" },
+    "mcp": {
+      "type": "object",
+      "properties": {
+        "tool": { "type": "string" },
+        "prompt": { "type": "string" },
+        "resource": { "type": "string" }
+      }
+    },
+    "a2a": {
+      "type": "object",
+      "properties": {
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "contextId": { "type": "string" },
+        "taskId": { "type": "string" }
+      }
+    },
+    "oasf": {
+      "type": "object",
+      "properties": {
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "domains": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "proofOfPayment": {
+      "type": "object",
+      "properties": {
+        "fromAddress": { "type": "string" },
+        "toAddress": { "type": "string" },
+        "chainId": { "type": "string" },
+        "txHash": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": true
+}
