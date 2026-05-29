@@ -6,9 +6,9 @@ dataSources:
     name: IdentityRegistry
     network: sepolia
     source:
-      address: "0x0000000000000000000000000000000000000000" # TODO: replace with deployed address
+      address: "0x8c9c7c8D69026368C2d794DF713FCA42d3C837c7"
       abi: IdentityRegistry
-      startBlock: 0 # TODO: replace with deployment block
+      startBlock: 0
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.6
@@ -38,9 +38,9 @@ dataSources:
     name: ReputationRegistry
     network: sepolia
     source:
-      address: "0x0000000000000000000000000000000000000000" # TODO: replace with deployed address
+      address: "0x85d4b31AE6E8F54621019C8EDc1361E2AaA1874c"
       abi: ReputationRegistry
-      startBlock: 0 # TODO: replace with deployment block
+      startBlock: 0
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.6
@@ -63,9 +63,9 @@ dataSources:
     name: ValidationRegistry
     network: sepolia
     source:
-      address: "0x0000000000000000000000000000000000000000" # TODO: replace with deployed address
+      address: "0xf332cd36B0eE91E0BAC65fBb5fBf65b2F6945253"
       abi: ValidationRegistry
-      startBlock: 0 # TODO: replace with deployment block
+      startBlock: 0
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.6
